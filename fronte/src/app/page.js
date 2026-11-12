@@ -92,7 +92,7 @@ async function fetchJson(url, options) {
   return { ok: res.ok, body };
 }
 
-export default function SimpleCrowdSense() {
+export default function CrowdaniHome() {
   // --- Simulation States ---
   const [simTime, setSimTime] = useState(() => new Date('2026-07-16T12:00:00'));
   const [isPlayMode, setIsPlayMode] = useState(false);

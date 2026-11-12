@@ -21,9 +21,9 @@ async function bootstrap() {
 
   const port = process.env.PORT ?? 5000;
   await app.listen(port, '0.0.0.0');
-  console.log(`CrowdSense NestJS Backend running on: http://localhost:${port}`);
+  console.log(`Crowdani backend running on: http://localhost:${port}`);
 }
 bootstrap().catch((err) => {
-  console.error('Failed to start CrowdSense backend:', err);
+  console.error('Failed to start Crowdani backend:', err);
   process.exit(1);
 });

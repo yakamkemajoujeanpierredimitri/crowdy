@@ -290,7 +290,7 @@ export class VenuesService {
         this.httpService.get<NominatimItem[]>(url, {
           headers: {
             'User-Agent':
-              process.env.NOMINATIM_USER_AGENT || 'CrowdSense-Platform/1.0',
+              process.env.NOMINATIM_USER_AGENT || 'Crowdani/1.0',
           },
           timeout: 4000,
         }),

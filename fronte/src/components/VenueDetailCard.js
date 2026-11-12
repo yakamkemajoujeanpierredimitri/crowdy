@@ -34,8 +34,8 @@ export default function VenueDetailCard({
   setSimTime,
   showToast
 }) {
-  const { isPremiumUser, isBusinessPlus } = useAuth();
-  const canSeeAllHighlights = isPremiumUser || isBusinessPlus;
+  const { isPremiumUser, isBusinessPro } = useAuth();
+  const canSeeAllHighlights = isPremiumUser || isBusinessPro;
   const [remoteHighlights, setRemoteHighlights] = useState(null); // null = not loaded yet
   const [selectedHighlightIndex, setSelectedHighlightIndex] = useState(null);
   const venueId = selectedVenue?.id;

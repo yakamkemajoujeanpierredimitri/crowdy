@@ -10,7 +10,7 @@ const MOCK_USER_IDS = {
   'user:free': '00000000-0000-4000-8000-000000000001',
   'user:premium': '00000000-0000-4000-8000-000000000002',
   'business:free': '00000000-0000-4000-8000-000000000003',
-  'business:business_plus': '00000000-0000-4000-8000-000000000004',
+  'business:business_pro': '00000000-0000-4000-8000-000000000004',
 };
 
 export function AuthProvider({ children }) {
@@ -20,7 +20,7 @@ export function AuthProvider({ children }) {
     id: MOCK_USER_IDS['user:free'],
     name: 'Anonymous Visitor',
     role: 'user', // 'user', 'business', 'admin'
-    tier: 'free', // 'free', 'premium', 'business_plus'
+    tier: 'free', // 'free', 'premium', 'business_pro'
   });
 
   const [isLoading, setIsLoading] = useState(false);
@@ -57,7 +57,7 @@ export function AuthProvider({ children }) {
     isFreeUser: user?.role === 'user' && user?.tier === 'free',
     isPremiumUser: user?.role === 'user' && user?.tier === 'premium',
     isBusiness: user?.role === 'business',
-    isBusinessPlus: user?.role === 'business' && user?.tier === 'business_plus',
+    isBusinessPro: user?.role === 'business' && user?.tier === 'business_pro',
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

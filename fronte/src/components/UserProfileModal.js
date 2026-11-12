@@ -38,7 +38,7 @@ export default function UserProfileModal({ isOpen, onClose, userId, setUserId })
           </div>
           <div>
             <h2 className="text-lg font-bold text-white font-mono">Reporter Profile</h2>
-            <p className="text-[10px] text-neutral-400 font-mono">Manage your CrowdSense identity</p>
+            <p className="text-[10px] text-neutral-400 font-mono">Manage your Crowdani identity</p>
           </div>
         </div>
 

@@ -3,7 +3,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import DevAuthSwitcher from "@/components/DevAuthSwitcher";
 
 export const metadata = {
-  title: "CrowdSense | Real-Time Crowd Score Calibration",
+  title: "Crowdani | How crowded is it right now?",
   description: "Track live and historical busyness levels at cafes, gyms, parks, and retail stores with real-time updates.",
 };
 

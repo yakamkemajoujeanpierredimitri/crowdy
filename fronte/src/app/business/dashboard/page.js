@@ -1,12 +1,15 @@
 "use client";
 
 import React, { useState } from 'react';
+
+const SPONSORED_PRICE_PER_DAY = 5; // € per day (business plan, Section 5.2)
 import { useAuth } from '@/contexts/AuthContext';
 import { BarChart3, Image as ImageIcon, Zap, Upload, TrendingUp, Users, MapPin, Lock } from 'lucide-react';
 
 export default function BusinessDashboard() {
-  const { user, isBusiness, isBusinessPlus } = useAuth();
+  const { user, isBusiness, isBusinessPro } = useAuth();
   const [activeTab, setActiveTab] = useState('overview');
+  const [sponsoredDays, setSponsoredDays] = useState(3);
 
   if (!isBusiness) {
     return (
@@ -33,7 +36,7 @@ export default function BusinessDashboard() {
             <MapPin className="w-4 h-4" />
           </div>
           <span className="font-bold text-white text-xl tracking-tight">
-            Crowd<span className="text-yellow-400">Sense</span>
+            Crowd<span className="text-yellow-400">ani</span>
           </span>
         </div>
         
@@ -75,10 +78,10 @@ export default function BusinessDashboard() {
 
         <div className="mt-8 px-3.5 py-4 bg-neutral-950 rounded-xl border border-neutral-800">
           <p className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider mb-1">CURRENT PLAN</p>
-          <p className="text-sm font-bold text-white capitalize">{user.tier.replace('_', ' ')}</p>
-          {!isBusinessPlus && (
+          <p className="text-sm font-bold text-white">{isBusinessPro ? 'Business Pro' : 'Business Free'}</p>
+          {!isBusinessPro && (
             <button className="mt-3 w-full text-xs bg-yellow-400 hover:bg-yellow-300 text-black py-2 rounded-lg font-bold transition shadow-sm cursor-pointer">
-              Upgrade to Plus
+              Upgrade to Pro · €19/month
             </button>
           )}
         </div>
@@ -117,11 +120,11 @@ export default function BusinessDashboard() {
               </div>
 
               <div className="bg-neutral-900 p-6 rounded-2xl border border-neutral-800 shadow-sm relative overflow-hidden">
-                {!isBusinessPlus && (
+                {!isBusinessPro && (
                   <div className="absolute inset-0 bg-neutral-950/85 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center z-10">
                     <Lock className="w-6 h-6 text-yellow-400 mb-2" />
                     <p className="text-xs font-bold text-white">Advanced Analytics Locked</p>
-                    <p className="text-[10px] text-neutral-400 mt-0.5">Upgrade to Business Plus</p>
+                    <p className="text-[10px] text-neutral-400 mt-0.5">Upgrade to Business Pro</p>
                   </div>
                 )}
                 <div className="flex items-center gap-3 text-neutral-400 mb-2">
@@ -163,12 +166,12 @@ export default function BusinessDashboard() {
               </div>
             </div>
             
-            {!isBusinessPlus && (
+            {!isBusinessPro && (
               <div className="mt-6 bg-neutral-950 border border-neutral-800 p-4 rounded-xl flex items-start gap-3">
                 <Zap className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-bold text-white">Unlock Unlimited Video Reels</h4>
-                  <p className="text-xs text-neutral-400 mt-1">Free business accounts are limited to standard photos. Upgrade to Business Plus to upload immersive videos and unlimited highlights.</p>
+                  <p className="text-xs text-neutral-400 mt-1">Free business accounts are limited to standard photos. Upgrade to Business Pro to upload immersive videos and unlimited highlights.</p>
                 </div>
               </div>
             )}
@@ -180,37 +183,36 @@ export default function BusinessDashboard() {
             <h3 className="text-xl font-bold text-white mb-2">Promote Your Locale</h3>
             <p className="text-neutral-400 text-xs mb-8">Boost your visibility in search and nearby discovery. Promoted venues appear at the top of category searches.</p>
             
-            <div className="border border-yellow-400/40 bg-neutral-950 rounded-2xl p-6 mb-8 relative overflow-hidden">
-              <div className="absolute top-0 right-0 bg-yellow-400 text-black text-[10px] font-bold px-3 py-1 uppercase tracking-wider rounded-bl-lg font-mono">
-                Most Popular
-              </div>
-              <h4 className="text-lg font-bold text-white">Weekend Boost</h4>
-              <p className="text-neutral-400 text-xs mt-1 mb-4">Appear as a &lsquo;Sponsored&rsquo; pin on the map from Friday 5PM to Sunday 11PM.</p>
+            <div className="border border-yellow-400/40 bg-neutral-950 rounded-2xl p-6">
+              <h4 className="text-lg font-bold text-white">Sponsored Placement</h4>
+              <p className="text-neutral-400 text-xs mt-1 mb-4">Your venue appears higher in search and nearby results, always labelled &lsquo;Sponsorizzato&rsquo;.</p>
               <div className="flex items-end gap-2 mb-6">
-                <span className="text-3xl font-bold text-yellow-400 font-mono">$49</span>
-                <span className="text-neutral-400 text-xs pb-1">/ weekend</span>
+                <span className="text-3xl font-bold text-yellow-400 font-mono">€{SPONSORED_PRICE_PER_DAY}</span>
+                <span className="text-neutral-400 text-xs pb-1">/ day</span>
               </div>
-              <button className="w-full bg-yellow-400 hover:bg-yellow-300 text-black font-bold font-mono py-2.5 rounded-xl transition cursor-pointer">
-                Activate Boost
-              </button>
-            </div>
 
-            <div className="border border-neutral-800 bg-neutral-950 rounded-2xl p-6">
-              <h4 className="text-lg font-bold text-white">Pay-Per-Click Promotion</h4>
-              <p className="text-neutral-400 text-xs mt-1 mb-4">Set a daily budget. You only pay when a user taps your sponsored pin or card.</p>
-              
               <div className="space-y-4 mb-6">
                 <div>
-                  <label className="text-xs font-mono uppercase text-neutral-400 tracking-wider">Daily Budget</label>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="text-neutral-400">$</span>
-                    <input type="number" defaultValue={10} className="w-24 px-3 py-2 bg-neutral-900 border border-neutral-800 rounded-lg text-sm text-white" />
+                  <label htmlFor="sponsored-days" className="text-xs font-mono uppercase text-neutral-400 tracking-wider">Number of days</label>
+                  <div className="flex items-center gap-3 mt-1">
+                    <input
+                      id="sponsored-days"
+                      type="number"
+                      min={1}
+                      max={30}
+                      value={sponsoredDays}
+                      onChange={(e) => setSponsoredDays(Math.min(30, Math.max(1, parseInt(e.target.value, 10) || 1)))}
+                      className="w-24 px-3 py-2 bg-neutral-900 border border-neutral-800 rounded-lg text-sm text-white"
+                    />
+                    <span className="text-sm text-neutral-300 font-mono">
+                      Total: <span className="font-bold text-yellow-400">€{sponsoredDays * SPONSORED_PRICE_PER_DAY}</span>
+                    </span>
                   </div>
                 </div>
               </div>
-              
-              <button className="w-full bg-neutral-800 hover:bg-neutral-700 text-white font-bold font-mono py-2.5 rounded-xl transition cursor-pointer">
-                Start Campaign
+
+              <button className="w-full bg-yellow-400 hover:bg-yellow-300 text-black font-bold font-mono py-2.5 rounded-xl transition cursor-pointer">
+                Sponsor for {sponsoredDays} {sponsoredDays === 1 ? 'day' : 'days'}
               </button>
             </div>
 

@@ -156,7 +156,7 @@ export default function BusinessClaimPage() {
       </div>
       
       <p className="text-sm text-neutral-300 mb-8 leading-relaxed">
-        Take control of your CrowdSense presence. Controlled validation ensures the address matches backend records before any verification request is processed.
+        Take control of your Crowdani presence. Controlled validation ensures the address matches backend records before any verification request is processed.
       </p>
 
       {status === 'success' ? (

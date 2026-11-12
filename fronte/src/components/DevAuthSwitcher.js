@@ -51,14 +51,14 @@ export default function DevAuthSwitcher() {
           🏪 Business (Free)
         </button>
         <button 
-          onClick={() => switchRole('business', 'business_plus')}
+          onClick={() => switchRole('business', 'business_pro')}
           className={`w-full py-1.5 px-2.5 rounded text-left text-xs transition border cursor-pointer ${
-            user.role === 'business' && user.tier === 'business_plus'
+            user.role === 'business' && user.tier === 'business_pro'
               ? 'bg-yellow-400/10 border-yellow-400/40 text-yellow-400 font-bold'
               : 'bg-neutral-900 border-neutral-800 hover:bg-neutral-800 text-neutral-300'
           }`}
         >
-          🚀 Business Plus
+          🚀 Business Pro
         </button>
       </div>
     </div>
