@@ -204,7 +204,7 @@ export default function BusinessClaimPage() {
                       setIsDropdownOpen(true);
                     }
                   }}
-                  placeholder="Type street name, address, or venue (e.g. Spruce Ave, Broad St)..."
+                  placeholder="Type street name, address, or venue (e.g. Via Cavana, Via San Nicolò)..."
                   className="w-full pl-9 pr-9 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400/30 text-sm"
                 />
                 {lookupQuery && (

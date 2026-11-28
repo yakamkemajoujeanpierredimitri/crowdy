@@ -10,6 +10,7 @@ import { LiveModule } from './live/live.module';
 import { ClaimsModule } from './claims/claims.module';
 import { HighlightsModule } from './highlights/highlights.module';
 import { BestTimeModule } from './integration/besttime.module';
+import { ReservationsModule } from './reservations/reservations.module';
 
 @Module({
   imports: [
@@ -24,9 +25,9 @@ import { BestTimeModule } from './integration/besttime.module';
     ClaimsModule,
     HighlightsModule,
     BestTimeModule,
+    ReservationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}
-

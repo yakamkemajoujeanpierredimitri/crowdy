@@ -58,3 +58,11 @@ body {
   animation: glow-pulse 3s infinite ease-in-out;
 }
 
+
+/* Hide scrollbars on horizontally scrolling tab rows (still scrollable) */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -196,7 +196,7 @@ export function validateUsername(username) {
  */
 export function extractAreaDetails(venues) {
   if (!venues || venues.length === 0) {
-    return { sector: 'Downtown', streets: ['Broadway St', 'Spruce Ave', 'Parkside Blvd', 'University Dr'] };
+    return { sector: 'Trieste', streets: ['Via Cavana', 'Via San Nicolò', 'Corso Italia', 'Via Carducci'] };
   }
 
   const streets = [];
@@ -219,8 +219,8 @@ export function extractAreaDetails(venues) {
   }
 
   return {
-    sector: sector || 'Active Sector',
-    streets: streets.length >= 2 ? streets.slice(0, 6) : ['Main St', 'Central Ave', 'Market St', 'Park Road']
+    sector: sector || 'Trieste',
+    streets: streets.length >= 2 ? streets.slice(0, 6) : ['Via Cavana', 'Via San Nicolò', 'Corso Italia', 'Via Carducci']
   };
 }
 

@@ -6,6 +6,7 @@ import { CacheService } from '../cache/cache.service';
 import { BestTimeService } from '../integration/besttime.service';
 import { classifyScore } from '../common/scoring';
 import { getLocalDowHour } from '../common/time';
+import { CITY } from '../common/city';
 
 /**
  * current_score shown to users:
@@ -171,7 +172,9 @@ export class VenuesService {
       `SELECT ${VENUE_COLUMNS}, ${SCORE_COLUMNS}${distanceColumn}
        FROM venues v
        ${scoreJoins('$2', '$3')}
-       WHERE v.name ILIKE $1 OR v.address ILIKE $1 OR v.category ILIKE $1
+       WHERE (v.name ILIKE $1 OR v.address ILIKE $1 OR v.category ILIKE $1)
+         -- only venues in the city the app covers
+         AND ST_DWithin(v.location, ST_SetSRID(ST_MakePoint(${CITY.lon}, ${CITY.lat}), 4326)::geography, ${CITY.radiusMeters})
        ORDER BY ${hasPoint ? 'distance ASC' : 'v.name ASC'}
        LIMIT 50;`,
       hasPoint
@@ -285,12 +288,11 @@ export class VenuesService {
       const wait = 1100 - (Date.now() - this.lastNominatimCall);
       if (wait > 0) await new Promise((r) => setTimeout(r, wait));
       this.lastNominatimCall = Date.now();
-      const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&addressdetails=1&limit=8`;
+      const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&addressdetails=1&limit=8&viewbox=${CITY.viewbox}&bounded=1`;
       const response = await firstValueFrom(
         this.httpService.get<NominatimItem[]>(url, {
           headers: {
-            'User-Agent':
-              process.env.NOMINATIM_USER_AGENT || 'Crowdani/1.0',
+            'User-Agent': process.env.NOMINATIM_USER_AGENT || 'Crowdani/1.0',
           },
           timeout: 4000,
         }),

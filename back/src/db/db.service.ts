@@ -152,6 +152,27 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
       'CREATE INDEX IF NOT EXISTS idx_highlights_venue_time ON highlights (venue_id, uploaded_at DESC);',
     );
 
+    // 6d. Create Reservations Table (restaurant table bookings)
+    await this.pool.query(`
+      CREATE TABLE IF NOT EXISTS reservations (
+        id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        venue_id         UUID NOT NULL REFERENCES venues(id) ON DELETE CASCADE,
+        user_id          TEXT NOT NULL,
+        customer_name    TEXT NOT NULL,
+        customer_contact TEXT NOT NULL,
+        party_size       INT NOT NULL CHECK (party_size BETWEEN 1 AND 20),
+        reserved_for     TIMESTAMPTZ NOT NULL,
+        notes            TEXT,
+        status           TEXT NOT NULL DEFAULT 'pending'
+                         CHECK (status IN ('pending', 'confirmed', 'declined', 'cancelled', 'completed')),
+        created_at       TIMESTAMPTZ DEFAULT now(),
+        updated_at       TIMESTAMPTZ DEFAULT now()
+      );
+    `);
+    await this.pool.query(
+      'CREATE INDEX IF NOT EXISTS idx_reservations_venue_time ON reservations (venue_id, reserved_for);',
+    );
+
     // 7. Create Historical Patterns Table
     await this.pool.query(`
       CREATE TABLE IF NOT EXISTS historical_patterns (
@@ -170,7 +191,27 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
     if (parseInt(rows[0].count, 10) === 0) {
       this.logger.log('Seeding initial mock venues and historical curves...');
       await this.seedVenues();
+    } else {
+      await this.relocateSeedVenues();
     }
+  }
+
+  /**
+   * Databases seeded before the move to Trieste still have the demo venues in
+   * Paris: move them (matched by their seed id) to their Trieste location.
+   */
+  private async relocateSeedVenues() {
+    let moved = 0;
+    for (const v of SEED_VENUES) {
+      const res = await this.pool.query(
+        `UPDATE venues
+         SET location = ST_SetSRID(ST_MakePoint($2, $3), 4326)::geography, address = $4
+         WHERE google_place_id = $1 AND address IS DISTINCT FROM $4;`,
+        [v.google_place_id, v.lon, v.lat, v.address],
+      );
+      moved += res.rowCount ?? 0;
+    }
+    if (moved > 0) this.logger.log(`Moved ${moved} demo venues to Trieste.`);
   }
 
   private async seedVenues() {

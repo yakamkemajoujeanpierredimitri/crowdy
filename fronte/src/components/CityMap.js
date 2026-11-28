@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useRef } from 'react';
 import Map, { Marker } from 'react-map-gl/mapbox';
 import { Coffee, Dumbbell, Trees, Utensils, Music, MapPinOff } from 'lucide-react';
 import { classifyScore } from '../utils/helpers';
-import { MAPBOX_TOKEN } from '../utils/config';
+import { MAPBOX_TOKEN, CITY_BOUNDS, CITY_MIN_ZOOM, CITY_NAME } from '../utils/config';
 
 function hasCoords(v) {
   return v && Number.isFinite(v.lat) && Number.isFinite(v.lon);
@@ -43,7 +43,7 @@ export default function CityMap({
   venueFilters = {},
   selectedVenueId,
   setSelectedVenueId,
-  activeSector = 'Central District',
+  activeSector = CITY_NAME,
 }) {
   const mapRef = useRef(null);
   const safeVenues = Array.isArray(computedVenues) ? computedVenues : [];
@@ -79,6 +79,8 @@ export default function CityMap({
         ref={mapRef}
         mapboxAccessToken={MAPBOX_TOKEN}
         initialViewState={{ longitude: userLoc.lon, latitude: userLoc.lat, zoom: 15, pitch: 0, bearing: 0 }}
+        maxBounds={CITY_BOUNDS}
+        minZoom={CITY_MIN_ZOOM}
         style={{ width: '100%', height: '100%' }}
         mapStyle="mapbox://styles/mapbox/navigation-night-v1"
         reuseMaps
@@ -252,7 +254,7 @@ export default function CityMap({
           whiteSpace: 'nowrap',
         }}
       >
-        📍 {String(activeSector || 'Central District').slice(0, 24).toUpperCase()}
+        📍 {String(activeSector || CITY_NAME).slice(0, 24).toUpperCase()}
       </div>
     </div>
   );

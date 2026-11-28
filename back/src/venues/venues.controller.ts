@@ -10,10 +10,11 @@ import {
   Query,
 } from '@nestjs/common';
 import { VenuesService } from './venues.service';
+import { CITY } from '../common/city';
 
-// Default search centre when the client sends no coordinates: Paris (demo area).
-const DEFAULT_LAT = 48.8534;
-const DEFAULT_LON = 2.3488;
+// Default search centre when the client sends no coordinates: Trieste.
+const DEFAULT_LAT = CITY.lat;
+const DEFAULT_LON = CITY.lon;
 
 @Controller('venues')
 export class VenuesController {

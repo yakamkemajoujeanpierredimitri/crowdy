@@ -10,12 +10,14 @@ import {
   Navigation,
   Lock,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  CalendarCheck
 } from 'lucide-react';
 import { getCategoryLabel, reportOptions } from '../utils/helpers';
 import { BACKEND_URL, ON_SITE_RADIUS_M } from '../utils/config';
 import { useAuth } from '../contexts/AuthContext';
 import { useState, useEffect } from 'react';
+import BookingModal from './BookingModal';
 
 const MOCK_HIGHLIGHTS = [
   { id: 'mock-1', media_url: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=300&q=80' },
@@ -38,6 +40,7 @@ export default function VenueDetailCard({
   const canSeeAllHighlights = isPremiumUser || isBusinessPro;
   const [remoteHighlights, setRemoteHighlights] = useState(null); // null = not loaded yet
   const [selectedHighlightIndex, setSelectedHighlightIndex] = useState(null);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
   const venueId = selectedVenue?.id;
 
   useEffect(() => {
@@ -180,6 +183,18 @@ export default function VenueDetailCard({
           </div>
         </div>
 
+        {/* Table booking (restaurants only) */}
+        {selectedVenue.category === 'restaurant' && (
+          <button
+            type="button"
+            onClick={() => setIsBookingOpen(true)}
+            className="mt-4 w-full flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-black text-xs font-bold font-mono py-2.5 rounded-xl transition shadow-[0_0_14px_rgba(250,204,21,0.25)] cursor-pointer"
+          >
+            <CalendarCheck className="w-4 h-4" />
+            Book a table
+          </button>
+        )}
+
         {/* Score & Gauge */}
         <div className="flex items-center gap-4 py-4 my-3 border-t border-b border-neutral-800">
           <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
@@ -277,6 +292,16 @@ export default function VenueDetailCard({
           </div>
         </div>
       </div>
+
+      {/* Booking form */}
+      {isBookingOpen && (
+        <BookingModal
+          venue={selectedVenue}
+          isLiveBackend={isLiveBackend}
+          onClose={() => setIsBookingOpen(false)}
+          showToast={showToast}
+        />
+      )}
 
       {/* Modal for Highlights */}
       {selectedHighlightIndex !== null && safeHighlights.length > 0 && safeHighlights[selectedHighlightIndex] && (

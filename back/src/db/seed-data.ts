@@ -1,5 +1,5 @@
 /**
- * Demo venues (Paris, around Saint-Michel) inserted when the venues table is empty.
+ * Demo venues (Trieste city centre) inserted when the venues table is empty.
  * Same venues as the frontend sandbox (fronte/src/data/venues.js).
  * `history` = typical crowd score for each hour 0–23, used for every weekday.
  */
@@ -23,11 +23,11 @@ export const SEED_VENUES: SeedVenue[] = [
   {
     name: 'Velvet Roast Cafe',
     category: 'cafe',
-    lat: 48.854275,
-    lon: 2.34777,
+    lat: 45.65165,
+    lon: 13.76905,
     description:
       'Artisanal espresso, fresh pastries, and home-roasted beans in a cozy, plant-filled space. Popular with remote workers.',
-    address: '402 Spruce Ave, Paris',
+    address: 'Via San Nicolò 12, Trieste',
     capacity: 45,
     google_place_id: 'seed:velvet-roast',
     lambda: 0.05,
@@ -43,11 +43,11 @@ export const SEED_VENUES: SeedVenue[] = [
   {
     name: 'Pulse Fitness Gym',
     category: 'gym',
-    lat: 48.852673,
-    lon: 2.346911,
+    lat: 45.6531,
+    lon: 13.7769,
     description:
       'Sleek modern gym with cardio decks, Olympic lifting platforms, and dynamic HIIT classes.',
-    address: '110 Broad Street, Paris',
+    address: 'Via Giosuè Carducci 20, Trieste',
     capacity: 120,
     google_place_id: 'seed:pulse-fitness',
     lambda: 0.012,
@@ -63,11 +63,11 @@ export const SEED_VENUES: SeedVenue[] = [
   {
     name: 'Summit Green Park',
     category: 'park',
-    lat: 48.853922,
-    lon: 2.350313,
+    lat: 45.6548,
+    lon: 13.7832,
     description:
       'Spacious community park featuring walking trails, a dog park, and a scenic central pond.',
-    address: '800 Parkside Blvd, Paris',
+    address: 'Giardino Pubblico, Via Cesare Battisti, Trieste',
     capacity: 500,
     google_place_id: 'seed:summit-green',
     lambda: 0.008,
@@ -83,11 +83,11 @@ export const SEED_VENUES: SeedVenue[] = [
   {
     name: 'Neon Rhythm Club',
     category: 'nightclub',
-    lat: 48.852116,
-    lon: 2.347856,
+    lat: 45.6476,
+    lon: 13.7662,
     description:
       'Electrifying underground nightclub featuring state-of-the-art surround sound, laser shows, and guest DJs.',
-    address: '205 Commercial Way, Paris',
+    address: 'Via Torino 30, Trieste',
     capacity: 250,
     google_place_id: 'seed:neon-rhythm',
     lambda: 0.015,
@@ -103,11 +103,11 @@ export const SEED_VENUES: SeedVenue[] = [
   {
     name: 'The Daily Grind',
     category: 'cafe',
-    lat: 48.851634,
-    lon: 2.349713,
+    lat: 45.6475,
+    lon: 13.7705,
     description:
       'Popular student cafe with high-speed internet, study booths, and endless filter coffee refills.',
-    address: '88 University Dr, Paris',
+    address: 'Piazza Attilio Hortis 4, Trieste',
     capacity: 60,
     google_place_id: 'seed:daily-grind',
     lambda: 0.05,
@@ -123,11 +123,11 @@ export const SEED_VENUES: SeedVenue[] = [
   {
     name: 'Gusto Bistro & Trattoria',
     category: 'restaurant',
-    lat: 48.852435,
-    lon: 2.35117,
+    lat: 45.64835,
+    lon: 13.76745,
     description:
       'Charming modern Italian ristorante specializing in seasonal farm-to-table cuisine and curated wines.',
-    address: '15 Design District, Paris',
+    address: 'Via Cavana 14, Trieste',
     capacity: 80,
     google_place_id: 'seed:gusto-bistro',
     lambda: 0.02,
@@ -143,11 +143,11 @@ export const SEED_VENUES: SeedVenue[] = [
   {
     name: 'Eclipse Rooftop Lounge',
     category: 'nightclub',
-    lat: 48.854593,
-    lon: 2.351685,
+    lat: 45.6493,
+    lon: 13.768,
     description:
       'Sleek neon rooftop lounge offering signature cocktails, deep house sets, and skyline panoramic views.',
-    address: '33 Industrial Ave, Paris',
+    address: 'Riva del Mandracchio 4, Trieste',
     capacity: 150,
     google_place_id: 'seed:eclipse-lounge',
     lambda: 0.012,
@@ -163,11 +163,11 @@ export const SEED_VENUES: SeedVenue[] = [
   {
     name: 'La Bella Italia',
     category: 'restaurant',
-    lat: 48.854673,
-    lon: 2.346395,
+    lat: 45.6496,
+    lon: 13.7714,
     description:
       'Cozy authentic family restaurant serving classic wood-fired pizzas, fresh pastas, and local gelato.',
-    address: '10 Canal Road, Paris',
+    address: 'Via del Teatro Romano 18, Trieste',
     capacity: 90,
     google_place_id: 'seed:la-bella-italia',
     lambda: 0.02,
