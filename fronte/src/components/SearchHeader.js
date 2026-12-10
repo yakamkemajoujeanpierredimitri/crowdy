@@ -203,7 +203,7 @@ export default function SearchHeader({
               <Radio className="w-3.5 h-3.5 animate-pulse" />
             </div>
             <span className="text-xs font-mono font-bold tracking-widest text-white">
-              CROWD<span className="text-yellow-400">SENSE</span>
+              CROWD<span className="text-yellow-400">DANI</span>
             </span>
           </div>
           
